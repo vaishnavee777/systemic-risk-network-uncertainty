@@ -1,0 +1,23 @@
+# All ASSUMED parameters live here. Nothing in this file is observed data.
+# Changing a value here changes every downstream result; each run records this file.
+
+data:
+  report_date: "20251231"        # FDIC REPDTE, year-end 2025
+  n_banks: 25                    # keep the largest N charters after one-per-holding-company
+  units_divisor: 1000000          # FDIC dollar fields are in USD thousands -> divide by 1e6 for USD billions
+
+model:
+  theta: 0.5                     # ASSUMED share of FREPO / FREPP treated as interbank (bank-to-bank) exposure
+  recovery_rate: 0.4             # ASSUMED recovery rate R on interbank claims of a distressed bank
+  leverage_minimum: 0.04         # ASSUMED regulatory minimum Tier 1 leverage ratio used to define the buffer
+  buffer_definition: "tier1_excess"   # main: Tier 1 minus leverage_minimum x leverage exposure; alternative: "equity"
+
+network:
+  density: 0.2                   # ASSUMED expected share of possible bank-to-bank links (random, hub, community)
+  n_communities: 3               # ASSUMED number of groups in the community network
+  community_in_out_ratio: 8      # ASSUMED within-group link probability / between-group link probability
+  external_base: 0.05            # ASSUMED size of the rest-of-system node, as a share of average interbank volume
+
+seed: 20251231                   # random seed for the SYNTHETIC networks
+
+matrix_convention: "E[i, j] = amount bank i is owed by bank j"

@@ -1,0 +1,24 @@
+column,label,meaning
+rank,DERIVED,Rank by total assets after one-per-holding-company
+cert,OBSERVED,FDIC certificate number (CERT)
+name,OBSERVED,Institution name (NAME)
+holding_co_rssd,OBSERVED,RSSD ID of top regulatory holder (RSSDHCR)
+holding_co_name,OBSERVED,Name of top regulatory holder (NAMEHCR)
+charter_class,OBSERVED,FDIC institution class (BKCLASS)
+state,OBSERVED,State (STALP)
+report_date,OBSERVED,Report date (REPDTE)
+total_assets_bn,OBSERVED,"Total assets (ASSET), USD bn"
+total_liabilities_bn,OBSERVED,"Total liabilities (LIAB), USD bn"
+equity_bn,OBSERVED,"Total equity capital (EQ), USD bn"
+deposits_bn,OBSERVED,"Total deposits (DEP), USD bn"
+tier1_capital_bn,OBSERVED,"Tier 1 capital, PCA (RBCT1J), USD bn"
+tier1_leverage_ratio_pct,OBSERVED,"Tier 1 leverage ratio, PCA (RBC1AAJ), percent"
+total_rbc_ratio_pct,OBSERVED,"Total risk-based capital ratio, PCA (RBCRWAJ), percent"
+risk_weighted_assets_bn,OBSERVED,"Risk-weighted assets (RWAJ), USD bn"
+ff_repo_sold_bn,OBSERVED,"Fed funds sold and reverse repos (FREPO), USD bn; interbank asset proxy"
+ff_repo_purchased_bn,OBSERVED,"Fed funds purchased and repos (FREPP), USD bn; interbank liability proxy"
+leverage_exposure_bn,DERIVED,"Tier 1 / (leverage ratio / 100), USD bn"
+buffer_tier1_excess_bn,DERIVED+ASSUMED,"Tier 1 - leverage_minimum x leverage exposure, USD bn (main buffer)"
+buffer_equity_bn,DERIVED,"Total equity, USD bn (alternative buffer)"
+balance_gap_pct,CHECK,"(assets - liabilities - equity) / assets, percent"
+data_label,META,"OBSERVED for real data, SYNTHETIC for scaffold rows"

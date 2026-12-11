@@ -1,0 +1,14 @@
+[
+  {
+    "file": "fdic_financials_20251231_page1_accessed20261211.json",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE%3A20251231&fields=CERT%2CNAME%2CREPDTE%2CBKCLASS%2CSTALP%2CRSSDHCR%2CNAMEHCR%2CASSET%2CLIAB%2CEQ%2CDEP%2CRBCT1J%2CRBC1AAJ%2CRBCRWAJ%2CRWAJ%2CFREPO%2CFREPP&sort_by=CERT&sort_order=ASC&limit=10000&offset=0&format=json",
+    "accessed_utc": "2026-12-11T10:47:40+00:00",
+    "sha256": "50238c012017ca034d0f58a6f7af498409f17dd50d1440d917af6cff94b2b551"
+  },
+  {
+    "file": "fdic_risview_properties_accessed20261211.yaml",
+    "url": "https://api.fdic.gov/banks/docs/risview_properties.yaml",
+    "accessed_utc": "2026-12-11T10:47:43+00:00",
+    "sha256": "b257457e4e821d6a0d9f88ffc4e6e0da80e4ccf67fa394cadb21587b50b23d59"
+  }
+]
