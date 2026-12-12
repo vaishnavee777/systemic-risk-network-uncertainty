@@ -1,6 +1,6 @@
 # Systemic Risk Under Network Uncertainty
 
-**[Live demo](https://vaishnavee777.github.io/financial-contagion-analysis/)**: shock a bank and watch a simulated cascade (synthetic exposures).
+**[Live demo](https://vaishnavee777.github.io/systemic-risk-network-uncertainty/)**: shock a bank and watch a simulated cascade (synthetic exposures).
 
 **Summary.** This project asks how much conclusions about bank-to-bank contagion depend on the network assumed to connect banks, since the actual exposures are not public. It uses real FDIC call reports for the 25 largest US bank charters (31 December 2025) with synthetic exposures between them. Under baseline assumptions, no single bank failure spreads to another bank at current capital, yet which banks rank as systemically important can depend heavily on the assumed network.
 
