@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Systemic Risk Under Network Uncertainty</title>
+<meta name="description" content="Simulated bank-to-bank contagion on synthetic networks between the 25 largest US bank charters.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%2322d3ee'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5.2.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.8/700.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">Contagion<span>/</span>25</a>
+  <a href="#simulator">Simulator</a>
+  <a href="#findings">Findings</a>
+  <a href="#method">Method</a>
+  <a href="https://github.com/vaishnavee777/financial-contagion-analysis" rel="noopener">GitHub</a>
+</nav>
+
+<main id="top">
+  <header id="hero">
+    <div id="hero-graph" class="graph" role="img" aria-label="Network of the 25 banks with synthetic exposures between them"></div>
+    <div class="hero-text">
+      <h1>Systemic Risk Under Network Uncertainty</h1>
+      <p class="question">If we only know how much each large US bank lends and borrows in total, how much do conclusions about contagion depend on who we assume owes whom?</p>
+      <dl class="stats">
+        <div><dd data-stat="banks" data-decimals="0">–</dd><dt>banks</dt></div>
+        <div><dd data-stat="assets_trillion" data-decimals="1" data-prefix="$" data-suffix="T">–</dd><dt>in assets (trillion USD)</dt></div>
+        <div><dd data-stat="single_bank_cascades" data-decimals="0">–</dd><dt>single-bank cascades at current capital, baseline assumptions</dt></div>
+      </dl>
+      <a class="button primary" href="#simulator">Shock a bank ↓</a>
+      <p class="key">Bigger node = more total assets · thicker line = larger synthetic exposure (hub network)</p>
+    </div>
+  </header>
+
+  <section id="simulator">
+    <h2>Simulator</h2>
+    <p class="lead">Fail one bank and watch the losses reach its creditors, round by round.</p>
+    <div class="sim">
+      <form class="panel controls" onsubmit="return false">
+        <label for="bank">Bank to shock</label>
+        <select id="bank"></select>
+
+        <fieldset data-name="topology"><legend>Network shape</legend><div class="seg">
+          <button type="button" data-value="random">random</button>
+          <button type="button" data-value="hub">hub</button>
+          <button type="button" data-value="community">community</button>
+          <button type="button" data-value="maxent">maxent</button>
+        </div></fieldset>
+
+        <div class="row"><span>Network draw <output id="draw-label" class="num"></output></span>
+          <button type="button" id="shuffle">Shuffle</button></div>
+
+        <label for="scale">Buffer scale <output id="scale-label" class="num"></output></label>
+        <input id="scale" type="range" min="10" max="100" step="5" value="100" dir="rtl">
+        <div class="range-ends"><span>100%</span><span>10%</span></div>
+
+        <fieldset data-name="R"><legend>Recovery rate R</legend><div class="seg">
+          <button type="button" data-value="0">0</button>
+          <button type="button" data-value="0.4">0.4</button>
+          <button type="button" data-value="0.8">0.8</button>
+        </div></fieldset>
+
+        <fieldset data-name="buffer"><legend>Buffer type</legend><div class="seg">
+          <button type="button" data-value="buffer_tier1_excess_bn">Tier 1 excess</button>
+          <button type="button" data-value="buffer_equity_bn">Equity</button>
+        </div></fieldset>
+
+        <fieldset data-name="theta"><legend>theta (interbank share of repo)</legend><div class="seg">
+          <button type="button" data-value="0.5">0.5</button>
+          <button type="button" data-value="1.0">1.0</button>
+        </div></fieldset>
+
+        <div class="row actions">
+          <button type="button" id="shock" class="primary">Shock</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div id="examples" class="examples"><span>Settings where it spreads:</span></div>
+      </form>
+
+      <div class="stage panel">
+        <div id="sim-graph" class="graph"></div>
+        <p class="legend"><span><i class="dot ok"></i>bank</span><span><i class="dot used"></i>buffer used (fill)</span><span><i class="dot bad"></i>distressed</span><span id="view-note">Click a node for its figures</span></p>
+      </div>
+
+      <div class="panel readout" aria-live="polite">
+        <p id="status">Ready.</p>
+        <dl>
+          <div><dt>Rounds</dt><dd id="r-rounds">–</dd></div>
+          <div><dt>Other banks distressed</dt><dd id="r-count">–</dd></div>
+          <div><dt title="Share of the other banks' total assets that become distressed">SI</dt><dd id="r-si">–</dd></div>
+          <div><dt title="Asset-weighted share of the other banks' buffers used up">DI</dt><dd id="r-di">–</dd></div>
+        </dl>
+        <p class="small">SI: share of other banks' assets distressed. DI: share of other banks' buffers used up, weighted by assets.</p>
+        <h3>Failed banks</h3>
+        <ol id="failed"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="findings">
+    <h2>Findings</h2>
+    <div id="findings-intro"></div>
+    <div id="finding-cards"></div>
+    <h3>Hypotheses and verdicts</h3>
+    <div id="hypotheses" class="panel"></div>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <div class="panel prose" id="method-body"></div>
+    <h3>What is real and what is not</h3>
+    <div class="panel prose" id="labels"></div>
+    <h3>Limitations</h3>
+    <div class="panel prose" id="limitations"></div>
+    <p><a href="https://github.com/vaishnavee777/financial-contagion-analysis" rel="noopener">GitHub repository</a> ·
+       <a href="https://github.com/vaishnavee777/financial-contagion-analysis#readme" rel="noopener">README</a></p>
+  </section>
+</main>
+
+<aside id="explorer" hidden aria-label="Bank details">
+  <button type="button" id="close" aria-label="Close">×</button>
+  <div id="explorer-body"></div>
+</aside>
+
+<p class="disclaimer">Simulated scenarios with synthetic exposures. Not a statement about the safety of any real bank.</p>
+<noscript><p class="disclaimer">This page needs JavaScript. Simulated scenarios with synthetic exposures. Not a statement about the safety of any real bank.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
